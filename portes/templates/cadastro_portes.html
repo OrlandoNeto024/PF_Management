@@ -1,0 +1,60 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block 'title' %} Cadastrar Portes {% endblock %}
+{% block 'links' %}
+<a class="nav-link" href="{% url 'verifica_portes' %}">Verificar Portes</a>
+<a class="nav-link" href="{% url 'portes_vencidos' %}">Portes Irregulares</a>
+<a class="nav-link" href="{% url 'renova_porte' %}">Renovação</a>
+<a class="nav-link" href="{% url 'deletar_porte' %}">Exclusão de Portes</a>
+{% endblock %}
+{% block 'body' %}
+<div class="container">
+    <div class="row align-items-center">
+        <div class="col col-md-6 ">
+            <form action="" method="POST" enctype="multipart/form-data"> {% csrf_token %}
+                <div class="mb-3">
+                    <label for="nome" class="form-label">Nome</label>
+                    <input type="text" class="form-control" name="nome" id="nome" placeholder="Digite o nome" autocomplete="off">
+                  </div>
+                <div class="mb-3">
+                    <label for="rg" class="form-label">RG</label>
+                    <input type="text" class="form-control" name="rg" id="rg" placeholder="Digite o RG" autocomplete="off">
+                  </div>
+                <div class="mb-3">
+                    <label for="data-nascimento" class="form-label">Data de nascimento</label>
+                    <input type="date" name="data-nascimento" class="form-control" id="data-nascimento" autocomplete="off">
+                  </div>
+                <div class="mb-3">
+                    <label for="corporacao" class="form-label">Corporação</label>
+                    <select class="form-control" name="corporacao" id="corporacao">
+                        {% for corporacao in corp %}
+                        <option value="{{corporacao.id}}"> {{corporacao}} </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="categoria" class="form-label">Categoria do porte</label>
+                    <select class="form-control" name="categoria" id="categoria">
+                        {% for categoria in category %}
+                            <option value="{{categoria.id}}"> {{categoria}} </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="foto" class="form-label">Foto</label>
+                    <input type="file" class="form-control" id="foto" placeholder="Foto" name="foto" required autocomplete="off">
+                </div>
+                <button type="submit" class="btn btn-success">Cadastrar porte</button>
+            </form>
+        </div>
+        <div class="col"></div>
+        <div class="col col-md-3 ">
+            <div class="img">
+                <img src="{% static 'img/pf-logo.png' %}" alt="">
+            </div>
+        </div>
+
+
+    </div>
+</div>
+{% endblock %}

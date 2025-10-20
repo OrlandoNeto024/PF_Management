@@ -1,0 +1,38 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block 'title' %} Consulta de registros {% endblock %}
+
+{% block 'links' %}
+<a href="{% url 'registro' %}" class="nav-link">Investigação</a>
+{% endblock %}
+
+{% block 'body' %}
+<div class="container" style="border: 3px solid white;">
+    {% if not inv %}
+    {% else %}
+
+      {% for investigacao in inv %}
+        
+          <div class="row row-cols-2 row-cols-md-3 g-6" style="display: block; width: 30%; margin-left: 10px; margin-bottom: 0.1rem;" >
+              <a href="{% url 'detalhes' id=investigacao.id %}">
+                <div class="card card-link " style="width: 100%; height: 6rem;">
+                    <!-- <img class="card-img-top" src="..." alt="Card image cap"> -->
+                    <div class="card-body">
+                      <h6 class="card-title">Suspeito: {{investigacao}} ({{investigacao.rg}}) </h6>
+<!--                       <h6 class="card-title">RG: {{investigacao.rg}}</h6> -->
+                      <strong>
+                        <p class="card-text">Natureza das provas: {{investigacao.suspeita}}.</p>
+                      </strong>
+                      <p class="card-text">{{investigacao.data}}</p>
+                      <!-- <a href="{% url 'detalhes' id=investigacao.id %}" class="btn btn-primary" style="width: 100%;">Mais detalhes</a> -->
+                    </div>
+                </div>
+              </a>
+          </div>
+        
+      {% endfor %}
+    {% endif %}
+    
+
+</div>
+{% endblock %}

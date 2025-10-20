@@ -1,0 +1,61 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block 'title' %} Registro {% endblock %}
+{% block 'links' %}
+<a class="nav-link" href="{% url 'consultar_registros' %}">Consultar registros</a>
+{% endblock %}
+{% block 'body' %}
+<div class="container">
+    <div class="row align-items-center">
+        <div class="col col-md-6 ">
+            <form action="" method="POST" enctype="multipart/form-data"> {% csrf_token %}
+                
+                <div class="mb-3">
+                    <label for="nome" class="form-label">Nome</label>
+                    <input type="text" class="form-control" name="nome" id="nome" placeholder="Digite o nome" autocomplete="off">
+                </div>
+
+                <div class="mb-3">
+                    <label for="rg" class="form-label">RG</label>
+                    <input type="text" class="form-control" name="rg" id="rg" placeholder="Digite o RG" autocomplete="off">
+                </div>
+
+                <div class="mb-3">
+                    <label for="faccao" class="form-label">Facção</label>
+                    <input type="text" class="form-control" id="faccao" placeholder="Faccao" name="faccao" autocomplete="off">
+                </div>
+
+                <div class="mb-3">
+                    <label for="suspeita" class="form-label">Natureza da suspeita</label>
+                    <input type="text" class="form-control" id="suspeita" placeholder="Suspeita" name="suspeita" required autocomplete="off">
+                </div>
+
+                <div class="mb-3">
+                    <label for="descricao" class="form-label">Descrição</label>
+                    <textarea class="form-control" id="descricao" placeholder="Descricao" name="descricao" rows="7" col="10" required autocomplete="off"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="imagens" class="form-label">Imagens</label>
+                    <input type="file" class="form-control" id="imagens" placeholder="Imagens" name="imagens" multiple="multiple" autocomplete="off">
+                </div>
+
+                <div class="mb-3">
+                    <label for="link" class="form-label">Link do vídeo</label>
+                    <input type="text" class="form-control" id="link" placeholder="Link" name="link" autocomplete="off">
+                </div>
+
+                <button type="submit" class="btn btn-success">Registrar</button>
+            </form>
+        </div>
+        <div class="col"></div>
+        <div class="col col-md-3 ">
+            <div class="img">
+                <img src="{% static 'img/pf-logo.png' %}" alt="">
+            </div>
+        </div>
+
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block 'title' %} Pagamento {% endblock %}
+
+{% block 'links' %}
+<a href="{% url 'cadastrar_agente' %}" class="nav-link">Cadastrar Agente</a>
+<a href="{% url 'promover' %}" class="nav-link">Promoções/Rebaixamentos</a>
+<a href="{% url 'remover_agente' %}" class="nav-link">Remover Agente</a>
+{% endblock %}
+
+{% block 'body' %}
+<div class="container">
+    <div class="row align-items-center">
+        <div class="col col-md-6">
+            <form action="" method="POST" enctype="multipart/form-data"> {% csrf_token %}
+                <div class="mb-3">
+                    <select class="form-control" name="policial">
+                        <option value="">Agentes</option>
+                            {% for federal in federais %}
+                            <option value="{{federal.id}}">{{federal}}|{{federal.cargo}}</option>
+                            {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-success">Adicionar à folha de pagamento</button>
+            </form>
+            <br><br>
+            <table class="table table-dark">
+                {% if total %}
+                    <caption style="color: white;" >Total a pagar: R$ {{total}},00</caption>
+                {% endif %}
+                {% if restante %}
+                    <caption style="color: yellow;" >Restante: R$ {{restante}},00</caption>
+                {% endif %}
+                {% if pago %}
+                    <caption style="color: green;" >Total Pago: R$ {{pago}},00</caption>
+                {% endif %}
+                
+                
+                {% if pagar %}
+                <thead class="thead-light">
+                    <tr>
+                        <th scope="col">RG</th>
+                        <th scope="col">Nome</th>
+                        <th scope="col">Cargo</th>
+                        <th scope="col">Salario</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Pago em</th>
+                    </tr>
+                </thead>
+                    {% for pago in pagar %}
+                        <tbody>
+                            <tr>
+                                <th scope="row">{{pago.agente.rg}}</th>
+                                <td><a class="nome" href="/remover/{{pago.id}}/">{{pago.agente.nome}}</a></td>
+                                <td> {{pago.agente.cargo}} </td>
+                                <td>R${{pago.agente.cargo.salario}},00</td>
+                                <td>{% if pago.status %}<a href="/alterar/{{pago.agente.id}}/" class="verde">Pago</a> {% else %} <a href="/alterar/{{pago.agente.id}}/" class="vermelho">Pagar</a> {% endif %}</td>
+                                <td>{{pago.data_pagamento}}</td>
+                            </tr>
+                        </tbody>
+                    {% endfor %}
+                {% endif %}
+            </table>
+            <div class="col-sm">
+                <a href="{% url 'gerar_pagamento' %}" class="btn btn-success" target="_blank">Exportar PDF</a>
+            </div>
+        </div>
+        <div class="col"></div>
+        <div class="col col-md-3">
+            <div class="img">
+                <img src="{% static 'img/pf-logo.png' %}" alt="">
+            </div>
+        </div>
+
+
+    </div>
+</div>
+{% endblock %}

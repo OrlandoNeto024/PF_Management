@@ -1,0 +1,44 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block 'title' %} Promoções e rebaixamentos {% endblock %}
+
+{% block 'links' %}
+<a href="{% url 'cadastrar_agente' %}" class="nav-link">Cadastrar Agente</a>
+<a href="{% url 'pagamento' %}" class="nav-link">Pagamento</a>
+<a href="{% url 'remover_agente' %}" class="nav-link">Remover Agente</a>
+{% endblock %}
+
+{% block 'body' %}
+<div class="container">
+    <div class="row align-items-center">
+        <div class="col">
+            <form action="" method="POST" enctype="multipart/form-data"> {% csrf_token %}
+                <div class="mb-3">
+                    <select class="form-control" name="policial">
+                        <option value="">Agentes</option>
+                        {% for agente in agentes %}
+                            <option value="{{agente.id}}">{{agente}}|{{agente.cargo}}</option>
+                        {% endfor %}
+                    </select>
+                    <br><br>
+                    <select class="form-control" name="cargo">
+                        <option value="">Cargos</option>
+                        {% for cargo in cargos %}
+                            <option value="{{cargo.id}}">{{cargo}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-success">Enviar</button>
+            </form>
+        </div>
+        <div class="col"></div>
+        <div class="col">
+            <div class="img">
+                <img src="{% static 'img/pf-logo.png' %}" alt="">
+            </div>
+        </div>
+
+
+    </div>
+</div>
+{% endblock %}

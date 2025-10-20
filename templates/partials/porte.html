@@ -1,0 +1,59 @@
+{% load static %}
+<title>{{porte.id}}-{{porte}}-{{dia}}-{{mes}} </title>
+<head>
+    <!-- <link rel="stylesheet" href="{% static 'css/style.css' %}"> -->
+    <link rel="stylesheet" href="{% static 'css/porte.css' %}">
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            width: 724px;
+            height: 469px;
+            font-family: Calibri;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <img src="{% static 'img/carteira.jpg' %}" alt="">
+
+        <div class="certificado">
+            DPF - {{porte.id}}
+        </div>
+
+        <div class="idade">
+            {{idade}}
+        </div>
+
+        <div class="categoria">
+            {{porte.categoria}}
+        </div>
+
+        <div class="nome">
+            {{porte}}
+        </div>
+        
+        <div class="numero">
+            SINARM - DPF{{porte.id}}
+        </div>
+        
+        <div class="expedicao">
+            {{data_expedicao}}
+        </div>
+
+        <div class="validade">
+            {{data_vencimento}}
+        </div>
+        {% if porte.corporacao.id == 1 %}
+        <div class="identidade1">
+            CRBRR - DPF - {{porte.rg}}
+        </div>
+        {% else %}
+        <div class="identidade2">
+            CRBRR - DPF - {{porte.rg}}
+        </div>
+        {% endif %}
+    </div>
+</body>

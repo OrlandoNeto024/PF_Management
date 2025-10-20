@@ -1,0 +1,52 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block 'title' %} Cadastrar Agentes {% endblock %}
+
+{% block 'links' %}
+<a href="{% url 'atualizar_hierarquia' %}" class="nav-link">Atualizar Hierarquia</a>
+<a href="{% url 'pagamento' %}" class="nav-link">Pagamento</a>
+<a href="{% url 'promover' %}" class="nav-link">Promoções/Rebaixamentos</a>
+<a href="{% url 'remover_agente' %}" class="nav-link">Remover Agente</a>
+{% endblock %}
+
+{% block 'body' %}
+<div class="container">
+    <div class="row align-items-center">
+        <div class="col">
+            <form action="" method="POST" enctype="multipart/form-data"> {% csrf_token %}
+                <div class="mb-3">
+                    <label for="nome" class="form-label">Nome</label>
+                    <input type="text" class="form-control" name="nome" id="nome" placeholder="Digite o nome" autocomplete="off">
+                </div>
+                <div class="mb-3">
+                    <label for="rg" class="form-label">RG</label>
+                    <input type="text" class="form-control" name="rg" id="rg" placeholder="Digite o RG" autocomplete="off">
+                </div>
+                <div class="mb-3">
+                    <label for="data_nascimento" class="form-label">Data de nascimento</label>
+                    <input type="date" name="data_nascimento" class="form-control" id="data_nascimento" autocomplete="off">
+                </div>
+                <div class="mb-3">
+                    <label for="cargo" class="form-label">Cargo</label>
+                    <select class="form-control" name="cargo" id="cargo">
+                        {% for hierarquia in hierarchy %}
+                            <option value="{{hierarquia.id}}">{{hierarquia}}</option>
+                        {% endfor %}
+                        
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-success">Cadastrar agente</button>
+            </form>
+        </div>
+        <div class="col"></div>
+        <div class="col">
+            <div class="img">
+                <img src="{% static 'img/pf-logo.png' %}" alt="">
+            </div>
+        </div>
+
+
+    </div>
+</div>
+{% endblock %}

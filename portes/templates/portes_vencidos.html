@@ -1,0 +1,133 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block 'title' %} Portes Vencimento {% endblock %}
+{% block 'links' %}
+<a href="{% url 'cadastro_portes' %}" class="nav-link">Cadastrar Portes</a>
+<a href="{% url 'verifica_portes' %}" class="nav-link">Verificar Portes</a>
+<a href="{% url 'renova_porte' %}" class="nav-link">Renovação</a>
+<a class="nav-link" href="{% url 'deletar_porte' %}">Exclusão de Portes</a>
+{% endblock %}
+{% block 'body' %}
+<div class="container">
+  <form action="" method="POST"> {% csrf_token %}
+    <div class="row">
+
+      <div class="col-sm">
+        <select class="form-control" name="vencidos">
+          <option value="">---</option>
+          <option value="vencidos">Portes em situação irregular</option>
+        </select>
+      </div>
+
+      <div class="col-sm">
+        <select class="form-control" name="proximo_vencimento">
+            <option value="">---</option>
+          <option value="proximos_vencimento">Proximos do vencimento</option>
+        </select>
+      </div>
+
+      <div class="col-sm">
+        <input type="submit" class="form-control" value="Pesquisar">
+      </div>
+      <div class="col-sm">
+          <a href="{% url 'gerar_convocacao' %}" class="form-control" target="blank">Exportar PDF</a>
+      </div>
+  </form>
+  </div>
+</div>
+
+<div class="container">
+  {% if not vencidos_ano %}
+  {% else %}
+      {% for porte in vencidos_ano %}
+      <div class="row row-cols-2 row-cols-md-3 g-6"style="display: inline-block; width: 50%; margin-left: 10px " >
+
+          <a href="{% url 'carteira' id=porte.id %}" target="_blank" style="display: inline-block;" >
+            <div class="card card-link mb-1" style="min-width: 500px; padding: 0;" >
+              <div class="row g-0">
+                <div class="col-md-4">
+                  <img src="{{porte.foto.url}}" style="height: 100%; width: 100%;" class="img-fluid rounded-start" alt="foto">
+                </div>
+                <div class="col-md-8">
+                  <div class="card-body">
+                    <h5 class="card-title"><b>Corporação: {{porte.corporacao}}</b></h5>
+                    <p class="card-text">
+                      <ul>
+                      <b><li>Nome: {{porte}}</li></b>
+                      <b><li>RG: {{porte.rg}} </li></b>
+                      <b><li>Data de expedição: {{porte.expedicao.day}}-{{porte.expedicao.month}}-{{porte.expedicao.year}} </li></b>
+                      <b><li>Categoria: {{porte.categoria}} </li></b>
+                      <b><li>Registro: {{porte.id}} </li></b>
+                      </ul>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+  {% endif %}
+
+  {% if not vencidos_mes %}
+  {% else %}
+      {% for porte in vencidos_mes %}
+      <div class="row row-cols-2 row-cols-md-3 g-6"style="display: inline-block; width: 50%; margin-left: 10px " >
+
+          <div class="card mb-1" style="min-width: 500px; padding: 0;" >
+            <div class="row g-0">
+              <div class="col-md-4">
+                <img src="{{porte.foto.url}}" style="height: 100%; width: 100%;" class="img-fluid rounded-start" alt="foto">
+              </div>
+              <div class="col-md-8">
+                <div class="card-body">
+                  <h5 class="card-title"><b>Corporação: {{porte.corporacao}}</b></h5>
+                  <p class="card-text">
+                    <ul>
+                    <b><li>Nome: {{porte}}</li></b>
+                    <b><li>RG: {{porte.rg}} </li></b>
+                    <b><li>Data de expedição: {{porte.expedicao.day}}-{{porte.expedicao.month}}-{{porte.expedicao.year}} </li></b>
+                    <b><li>Categoria: {{porte.categoria}} </li></b>
+                    <b><li>Registro: {{porte.id}} </li></b>
+                    </ul>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+  {% endif %}
+
+    {% if not proximos_vencimento %}
+    {% else %}
+        {% for porte in proximos_vencimento %}
+            <div class="row row-cols-2 row-cols-md-3 g-6"style="display: inline-block; width: 50%; margin-left: 10px " >
+                <div class="card mb-1" style="min-width: 500px; padding: 0;" >
+                <div class="row g-0">
+                    <div class="col-md-4">
+                    <img src="{{porte.foto.url}}" style="height: 100%; width: 100%;" class="img-fluid rounded-start" alt="foto">
+                    </div>
+                    <div class="col-md-8">
+                    <div class="card-body">
+                        <h5 class="card-title"><b>Corporação: {{porte.corporacao}}</b></h5>
+                        <p class="card-text">
+                        <ul>
+                        <b><li>Nome: {{porte}}</li></b>
+                        <b><li>RG: {{porte.rg}} </li></b>
+                        <b><li>Data de expedição: {{porte.expedicao.day}}-{{porte.expedicao.month}}-{{porte.expedicao.year}} </li></b>
+                        <b><li>Categoria: {{porte.categoria}} </li></b>
+                        <b><li>Registro: {{porte.id}} </li></b>
+                        </ul>
+                        </p>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block 'title' %} Exclusão de portes {% endblock %}
+{% block 'links' %}
+<a href="{% url 'cadastro_portes' %}" class="nav-link">Cadastrar Portes</a>
+<a href="{% url 'verifica_portes' %}" class="nav-link">Verificar Portes</a>
+<a href="{% url 'portes_vencidos' %}" class="nav-link">Portes Irregulares</a>
+<a href="{% url 'renova_porte' %}" class="nav-link">Renovação</a>
+{% endblock %}
+{% block 'body' %}
+<div class="container">
+    <div class="row align-items-center">
+        <div class="col col-md-6 ">
+            <form action="" method="POST" enctype="multipart/form-data"> {% csrf_token %}
+                <div class="mb-3">
+                    <select name="porte_existente" class="form-control">
+                        <option value="" >Selecionar agente</option>
+                        {% for portes in porte %}
+                            <option value="{{portes.id}}">{{portes}} | RG: {{portes.rg}} | Corp: {{portes.corporacao}} | Categoria: {{portes.categoria}}</option>
+                        {% endfor %}
+                    </select>
+                    <br><br>
+                <button type="submit" class="btn btn-success">Deletar</button>
+                </div>
+            </form>
+        </div>
+        <div class="col"></div>
+        <div class="col col-md-2 ">
+            <div class="img">
+                <img src="{% static 'img/pf-logo.png' %}" alt="">
+            </div>
+        </div>
+
+
+    </div>
+</div>
+{% endblock %}

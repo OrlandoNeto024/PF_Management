@@ -1,0 +1,44 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block 'title' %} Renovar Portes {% endblock %}
+{% block 'links' %}
+<a href="{% url 'cadastro_portes' %}" class="nav-link">Cadastrar Portes</a>
+<a href="{% url 'verifica_portes' %}" class="nav-link">Verificar Portes</a>
+<a href="{% url 'portes_vencidos' %}" class="nav-link">Portes Irregulares</a>
+<a class="nav-link" href="{% url 'deletar_porte' %}">Exclusão de Portes</a>
+{% endblock %}
+{% block 'body' %}
+<div class="container">
+    <div class="row align-items-center">
+        <div class="col col-md-8 ">
+            <form action="" method="POST" enctype="multipart/form-data"> {% csrf_token %}
+                <div class="mb-3">
+                    <select class="form-control" name="rg" >
+                        <option value="">Policiais Cadastrados</option>
+                        {% for porte in all %}
+                            <option value="{{porte.rg}}">
+                                <ul style="font-weight: bold;" >
+                                    <li style="padding: 2px; font-weight: bold;">RG: {{porte.rg}}</li>
+                                    <li style="padding: 2px; font-weight: bold;">Nome: {{porte.nome}} </li>
+                                    <li style="padding: 2px; font-weight: bold;">Corporacao: {{porte.corporacao}} </li>
+                                </ul>
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <br><br>
+                    <!-- <input type="text" class="form-control" name="rg" id="rg" placeholder="Digite o RG"> -->
+                  </div>
+                <button type="submit" class="btn btn-success">Renovar porte</button>
+            </form>
+        </div>
+        <div class="col"></div>
+        <div class="col col-md-2 ">
+            <div class="img">
+                <img src="{% static 'img/pf-logo.png' %}" alt="">
+            </div>
+        </div>
+
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,95 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body{
+    background-color: black;
+    color: yellow;
+    font-size: 16px;
+}
+li{
+    list-style: none;
+}
+table{
+    color: black;
+    background-color: #fff;
+    font-size: 14px;
+}
+tr{
+    text-align: center;
+}
+tr:hover{
+    background-color: #4a5056;
+    cursor: pointer;
+}
+.container{
+    margin-top: 20px;
+    padding: 20px;
+    width: 100%;
+    height: 100%;
+    font-size: 12px;
+}
+
+.container-fluid{
+    padding: 5px;
+}
+
+.col-md{
+    border: 1px solid #fff;
+}
+.img{
+    display: inline-block;
+}
+.img-fluid{
+    height: 178px;
+    width: 100%;
+}
+a{
+    text-decoration: none;
+    color: yellow;
+}
+
+.nome{
+    color: yellow;
+    font-weight: bold;
+    font-size: 12px;
+    opacity: 0.8;
+    padding: 5px;
+}
+
+.verde{
+    color: rgb(6, 193, 6);
+    font-weight: bold;
+    font-size: 12px;
+    opacity: 0.8;
+    padding: 5px;
+}
+.vermelho{
+    color: rgb(193, 6, 6);
+    font-weight: bold;
+    font-size: 12px;
+    opacity: 0.8;
+    padding: 5px;
+}
+
+.verde:hover, .vermelho:hover, .nome:hover{
+    text-decoration: underline;
+    font-size: 13px;
+    border: 1px solid #66686a;
+    padding: 4px;
+    box-shadow: 2px 2px 5px;
+    border-radius: 4px;
+    opacity: 1;
+    transition: 0.4s ease-out;
+}
+
+.card{
+    width: 450px;
+    height: 180px;
+    padding: 0;
+}
+
+.card-link:hover{
+    opacity: 0.8;
+    transition: 0.2s ease-in-out;
+}

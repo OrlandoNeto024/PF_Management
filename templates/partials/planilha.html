@@ -1,0 +1,39 @@
+<title>Planilha de pagamento</title>
+
+<div class="card">
+    
+    <h2 style="display: inline">Republica Federativa do BRR</h2>
+        <em>
+            <p style="display: inline; margin-left: 200px;">{{data_atual}}</p>
+        </em>
+    <br>
+    <br>
+
+    <i>
+        <p>Planilha referente aos agentes que realizaram ações na última semana.
+        </p>
+    </i>
+
+    <table style="font-size: 14px; width: 100%" >
+        <tr>
+            <th style="padding: 5px;">Nome</th>
+            <th style="padding: 5px;">Cargo</th>
+            <th style="padding: 5px;">Salario</th>
+        </tr>
+        <hr>
+        {% for plan in planilha %}
+            <tr class="linha">
+                <td style="padding: 5px;" >{{plan.agente.nome}}</td>
+                <td style="padding: 5px;" >{{plan.agente.cargo}}</td>
+                <td style="padding: 5px;" >R${{plan.agente.cargo.salario}},00</td>
+            </tr>
+        {% endfor %}
+    </table>
+    <b>
+        <p>Valor total: R${{total}},00</p>
+    </b>
+    <hr>
+    <i>
+        <p style="text-decoration: underline;" >Ass: Diretoria Executiva da Policia Federal</p>
+    </i>
+</div>

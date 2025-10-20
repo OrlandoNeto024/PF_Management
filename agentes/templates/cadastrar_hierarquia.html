@@ -1,0 +1,31 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block 'title' %} Cadastrar Hierarquia {% endblock %}
+
+{% block 'body' %}
+<div class="container">
+    <div class="row align-items-center">
+        <div class="col">
+            <form action="" method="POST" enctype="multipart/form-data"> {% csrf_token %}
+                <div class="mb-3">
+                    <label for="cargo" class="form-label">Cargo</label>
+                    <input type="text" class="form-control" name="cargo" id="cargo" placeholder="Digite o cargo" autocomplete="off">
+                </div>
+                <div class="mb-3">
+                    <label for="salario" class="form-label">Salario</label>
+                    <input type="number" class="form-control" name="salario" id="salario" placeholder="Digite o salario" autocomplete="off">
+                </div>
+                <button type="submit" class="btn btn-success">Cadastrar cargo</button>
+            </form>
+        </div>
+        <div class="col"></div>
+        <div class="col">
+            <div class="img">
+                <img src="{% static 'img/pf-logo.png' %}" alt="">
+            </div>
+        </div>
+
+
+    </div>
+</div>
+{% endblock %}

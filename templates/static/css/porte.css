@@ -1,0 +1,83 @@
+body{
+    background-color: black;
+}
+
+.container{
+    position: relative;
+}
+
+.certificado, .idade, .categoria, .nome, .numero, .expedicao, .validade, .identidade1, .identidade2{
+    font-size: 22px;
+    color: black;
+    text-align: center;
+    position: absolute;
+    height: 35px;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+.certificado{
+/*     border: 1px solid red; */
+    top: 28%;
+    width: 181px;
+    left: 19%;
+}
+
+.idade{
+/*     border: 1px solid indianred; */
+    top: 28%;
+    width: 150px;
+    left: 323px;
+}
+
+.categoria{
+/*     border: 1px solid goldenrod; */
+    top: 28%;
+    width: 200px;
+    right: 1%;
+}
+
+.nome{
+/*     border: 1px solid blueviolet; */
+    top: 40%;
+    width: 620px;
+    left: 365px;
+}
+
+.numero{
+/*     border: 1px solid blue; */
+    top: 66%;
+    width: 215px;
+    left: 22%;
+}
+
+.expedicao{
+/*     border: 1px solid rebeccapurple; */ 
+    bottom: 65px;
+    width: 155px;
+    left: 127px;
+}
+
+.validade{
+/*     border: 1px solid orangered; */
+    width: 173px;
+    bottom: 65px;
+    left: 310px;
+}
+
+.identidade1{
+    color: #e00707;
+    font-size: 24px;
+/*     border: 1px solid royalblue;  */
+    width: 260px;
+    bottom: 65px;
+    right: -80px;
+}
+.identidade2{
+    color: #000000;
+    font-size: 24px;
+/*     border: 1px solid royalblue;  */
+    width: 260px;
+    bottom: 65px;
+    right: -80px;
+}

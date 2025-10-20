@@ -1,0 +1,181 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block 'title' %} Verificar Portes {% endblock %}
+{% block 'links' %}
+<a href="{% url 'cadastro_portes' %}" class="nav-link">Cadastrar Portes</a>
+<a href="{% url 'portes_vencidos' %}" class="nav-link">Portes Irregulares</a>
+<a href="{% url 'renova_porte' %}" class="nav-link">Renovação</a>
+<a href="{% url 'deletar_porte' %}" class="nav-link">Exclusão de Portes</a>
+{% endblock %}
+{% block 'body' %}
+<div class="container">
+  <form action="" method="POST"> {% csrf_token %}
+    <div class="row">
+
+      <div class="col-sm">
+        <select class="form-control" name="all_portes">
+          <option value="">Pesquisar todos os portes</option>
+          <option value="all_portes">portes</option>
+        </select>
+      </div>
+
+      <div class="col-sm">
+        <select class="form-control" name="corporacao">
+          <option value="">Pesquisa por corporação</option>
+          {% for id, corporacao in dicionario.items %}
+          <option value="{{id}}">{{corporacao}}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="col-sm">
+        <select class="form-control" name="categoria">
+          <option value="">Pesquisa por categoria</option>
+          {% for categoria in category %}
+            <option value="{{categoria.id}}">{{categoria}}</option>
+          {% endfor %}
+        </select>
+      </div>
+      
+      <div class="col-sm">
+        <input name="rg" type="text" class="form-control" placeholder="Pesquisa por RG" autocomplete="off">
+      </div>
+
+      <div class="col-sm">
+        <input type="submit" class="form-control" value="Pesquisar" autocomplete="off">
+      </div>
+
+  </form>
+  </div>
+</div>
+
+<div class="container">
+    {% if not all_portes %}
+    {% else %}
+
+      {% for porte in all_portes %}
+      <div class="row row-cols-2 row-cols-md-3 g-6"style="display: inline-block; width: 50%; margin-left: 10px" >
+        <a href="{% url 'carteira' id=porte.id %}" target="_blank" style="display: inline-block;" >
+        <div class="card card-link mb-1">
+              <div class="row g-0">
+                <div class="col-md-4">
+                  <img src="{{porte.foto.url}}" class="img-fluid rounded-start" alt="foto">
+                </div>
+                <div class="col-md-8">
+                  <div class="card-body">
+                    <h5 class="card-title"><b>Corp: {{porte.corporacao}}</b></h5>
+                    <p class="card-text">
+                      <ul>
+                      <b><li>Nome: {{porte}}</li></b>
+                      <b><li>RG: {{porte.rg}} </li></b>
+                      <b><li>Data de nascimento: {{porte.data_nascimento.day}}-{{porte.data_nascimento.month}}-{{porte.data_nascimento.year}} </li></b>
+                      <b><li>Data de expedição: {{porte.expedicao.day}}-{{porte.expedicao.month}}-{{porte.expedicao.year}} </li></b>
+                      <b><li>Categoria: {{porte.categoria}} </li></b>
+                      <b><li>Registro: {{porte.id}} </li></b>
+                      </ul>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    {% if not pesquisa_corporacao %}
+    {% else %}
+      {% for porte in pesquisa_corporacao %}
+      <div class="row row-cols-2 row-cols-md-3 g-6"style="display: inline-block;  width: 50%; margin-left: 10px" >
+
+        <div class="card mb-1" >
+          <div class="row g-0">
+            <div class="col-md-4">
+              <img src="{{porte.foto.url}}" class="img-fluid rounded-start" alt="foto">
+            </div>
+            <div class="col-md-8">
+              <div class="card-body">
+                <h5 class="card-title"><b>Corp: {{porte.corporacao}}</b></h5>
+                <p class="card-text">
+                  <ul>
+                  <b><li>Nome: {{porte}}</li></b>
+                  <b><li>RG: {{porte.rg}} </li></b>
+                  <b><li>Data de nascimento: {{porte.data_nascimento.day}}-{{porte.data_nascimento.month}}-{{porte.data_nascimento.year}} </li></b>
+                  <b><li>Data de expedição: {{porte.expedicao.day}}-{{porte.expedicao.month}}-{{porte.expedicao.year}} </li></b>
+                  <b><li>Categoria: {{porte.categoria}} </li></b>
+                  <b><li>Registro: {{porte.id}} </li></b>
+                  </ul>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    {% endif %}
+
+    {% if not pesquisa_categoria %}
+    {% else %}
+      {% for porte in pesquisa_categoria %}
+        <div class="row row-cols-2 row-cols-md-3 g-6"style="display: inline-block;  width: 50%; margin-left: 10px " >
+
+          <div class="card mb-1" >
+            <div class="row g-0">
+              <div class="col-md-4">
+                <img src="{{porte.foto.url}}" class="img-fluid rounded-start" alt="foto">
+              </div>
+              <div class="col-md-8">
+                <div class="card-body">
+                  <h5 class="card-title"><b>Corp: {{porte.corporacao}}</b></h5>
+                  <p class="card-text">
+                    <ul>
+                    <b><li>Nome: {{porte}}</li></b>
+                    <b><li>RG: {{porte.rg}} </li></b>
+                    <b><li>Data de nascimento: {{porte.data_nascimento.day}}-{{porte.data_nascimento.month}}-{{porte.data_nascimento.year}} </li></b>
+                    <b><li>Data de expedição: {{porte.expedicao.day}}-{{porte.expedicao.month}}-{{porte.expedicao.year}} </li></b>
+                    <b><li>Categoria: {{porte.categoria}} </li></b>  
+                    <b><li>Registro: {{porte.id}} </li></b>
+                    </ul>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    {% if not pesquisa_rg %}
+    {% else %}
+        {% for porte in pesquisa_rg %}
+          <div class="row row-cols-2 row-cols-md-3 g-6"style="display: inline-block;  width: 50%; margin-left: 10px" >
+
+            <div class="card mb-1">
+              <div class="row g-0">
+                <div class="col-md-4">
+                  <img src="{{porte.foto.url}}" class="img-fluid rounded-start" alt="foto">
+                </div>
+                <div class="col-md-8">
+                  <div class="card-body">
+                    <h5 class="card-title"><b>Corp: {{porte.corporacao}}</b></h5>
+                    <p class="card-text">
+                      <ul>
+                      <b><li>Nome: {{porte}}</li></b>
+                      <b><li>RG: {{porte.rg}} </li></b>
+                      <b><li>Data de nascimento: {{porte.data_nascimento.day}}-{{porte.data_nascimento.month}}-{{porte.data_nascimento.year}} </li></b>
+                      <b><li>Data de expedição: {{porte.expedicao.day}}-{{porte.expedicao.month}}-{{porte.expedicao.year}} </li></b>
+                      <b><li>Categoria: {{porte.categoria}} </li></b>
+                      <b><li>Registro: {{porte.id}} </li></b>
+                      </ul>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+    {% endif %}
+    
+</div>
+</div>
+{% endblock %}

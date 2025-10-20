@@ -1,0 +1,16 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block 'title' %} {{detalhe}} {% endblock %}
+
+{% block 'links' %}
+<a href="{% url 'registro' %}" class="nav-link">Investigação</a>
+<a href="{% url 'consultar_registros' %}" class="nav-link">Consultar Registros</a>
+{% endblock %}
+
+{% block 'body' %}
+<div class="container" style="border: 3px solid white; background-color: #ffffff; color: #000000; ">
+        
+    
+            
+</div>
+{% endblock %}

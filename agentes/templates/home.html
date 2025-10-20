@@ -1,0 +1,31 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block 'title' %} Area Federal {% endblock %}
+
+{% block 'links' %}
+<a href="{% url 'cadastro_portes' %}" class="nav-link">Porte de Armas</a>
+<a href="{% url 'cadastrar_agente' %}" class="nav-link">Policiais Federais</a>
+<a href="{% url 'registro' %}" class="nav-link">Investigações</a>
+{% endblock %}
+
+{% block 'body' %}
+<div class="container">
+    <div class="row align-items-center">
+        <div class="col col-md-6">
+            <form action="" method="POST" enctype="multipart/form-data"> {% csrf_token %}
+                <div class="mb-6">
+                    <h2>Área administrativa da Polícia Federal</h2>
+                </div>
+            </form>
+        </div>
+        <div class="col"></div>
+        <div class="col">
+            <div class="img">
+                <img src="{% static 'img/pf-logo.png' %}" alt="">
+            </div>
+        </div>
+
+
+    </div>
+</div>
+{% endblock %}
